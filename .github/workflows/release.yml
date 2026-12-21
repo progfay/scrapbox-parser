@@ -61,13 +61,9 @@ jobs:
         if: steps.tag-check.outputs.exists == 'false'
         run: npm ci
 
-      - name: Publish to npm with provenance
+      - name: Stage package on npm (approve on npmjs.com to publish)
         if: steps.tag-check.outputs.exists == 'false'
-        run: npm publish --provenance --access public
-
-      - name: Publish to jsr with provenance
-        if: steps.tag-check.outputs.exists == 'false'
-        run: npm exec --yes -- jsr publish
+        run: npm stage publish --provenance --access public
 
       - name: Create GitHub Release with tag
         id: create-release
