@@ -35,6 +35,6 @@
     "lint": "vp check"
   },
   "devDependencies": {
-    "vite-plus": "1.5.1"
+    "vite-plus": "1.10.0"
   }
 }
