@@ -39,7 +39,6 @@ jobs:
         id: version
         run: |
           npm version "$VERSION_TYPE" --no-git-tag-version
-          node -p 'JSON.stringify({ ...require("./jsr.json"), version: require("./package.json").version }, undefined, "\t")' > _jsr.json && mv _jsr.json jsr.json
           VERSION=$(jq -r '.version' package.json)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
         env:
